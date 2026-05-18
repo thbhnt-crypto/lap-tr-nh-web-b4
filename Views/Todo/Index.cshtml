@@ -1,0 +1,41 @@
+@model IEnumerable<Todo>
+
+@{
+    ViewData["Title"] = "Danh sách công việc";
+}
+
+<h1 class="mb-3 text-center">DANH SÁCH CÔNG VIỆC</h1>
+
+<p>
+    <a asp-action="Create">Tạo mới công việc</a>
+</p>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Mã công việc</th>
+            <th>Tên công việc</th>
+            <th>Trạng thái hoàn thành</th>
+            <th class="text-end">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Todo todo in Model)
+        {
+            <tr>
+                <td>@todo.Id</td>
+                <td>@todo.Name</td>
+                <td>
+                    <input class="form-check-input" type="checkbox" checked="@todo.IsCompleted" disabled />
+                </td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@todo.Id">Sửa</a>
+                    <span>|</span>
+                    <a asp-action="Details" asp-route-id="@todo.Id">Chi tiết</a>
+                    <span>|</span>
+                    <a asp-action="Delete" asp-route-id="@todo.Id" onclick="return confirm('Bạn có chắc muốn xóa công việc này?');">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
